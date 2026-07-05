@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ink & Idea — A Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F7F5F1;
+            --card: #FFFFFF;
+            --ink: #23201D;
+            --muted: #75706A;
+            --accent: #B4552E;
+            --accent-soft: #F1E3D8;
+            --line: #E6E1D8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Fraunces', serif;
+            margin: 0;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* ---------- Header ---------- */
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--muted);
+            transition: color 0.15s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* ---------- Hero / Featured post ---------- */
+        .hero {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .featured {
+            background: var(--card);
+            border-radius: 18px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            box-shadow: 0 10px 30px rgba(35, 32, 29, 0.08);
+        }
+
+        .featured img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 320px;
+        }
+
+        .featured-text {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .featured-text h1 {
+            font-size: 2rem;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+        }
+
+        .featured-text p {
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .meta {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .read-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1.25rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            width: fit-content;
+            transition: transform 0.15s ease;
+        }
+
+        .read-link:hover {
+            transform: translateX(4px);
+        }
+
+        /* ---------- Layout: posts grid + sidebar ---------- */
+        .layout {
+            max-width: 1100px;
+            margin: 0 auto 3rem;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .posts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .post-card {
+            background: var(--card);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(35, 32, 29, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(35, 32, 29, 0.12);
+        }
+
+        .post-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .post-card-body {
+            padding: 1.2rem;
+        }
+
+        .post-card h3 {
+            font-size: 1.1rem;
+            line-height: 1.35;
+            margin-bottom: 0.5rem;
+        }
+
+        .post-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin: 0 0 0.75rem;
+        }
+
+        .post-card .meta {
+            font-size: 0.78rem;
+        }
+
+        /* ---------- Sidebar ---------- */
+        .sidebar-block {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 16px rgba(35, 32, 29, 0.06);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-block h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .categories {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .categories li a {
+            display: flex;
+            justify-content: space-between;
+            text-decoration: none;
+            font-size: 0.92rem;
+            color: var(--ink);
+            padding: 0.5rem 0.6rem;
+            border-radius: 8px;
+            transition: background 0.15s ease;
+        }
+
+        .categories li a:hover {
+            background: var(--accent-soft);
+        }
+
+        .categories li a span {
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .newsletter p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin: 0 0 1rem;
+        }
+
+        .newsletter form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .newsletter input[type="email"] {
+            padding: 0.65rem 0.8rem;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .newsletter input[type="email"]:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .newsletter button {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.7rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .newsletter button:hover {
+            background: #93411f;
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 850px) {
+            .featured {
+                grid-template-columns: 1fr;
+            }
+
+            .featured img {
+                min-height: 220px;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .posts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">Ink<span>&</span>Idea</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Articles</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="featured">
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80" alt="Featured post">
+            <div class="featured-text">
+                <span class="tag">Productivity</span>
+                <h1>Why slow mornings make for better work</h1>
+                <p>A look at how unhurried starts to the day quietly shape focus, mood, and output — and a few small
+                    habits that helped me build one.</p>
+                <div class="meta">By Dishita Singh · June 28, 2026 · 6 min read</div>
+                <a class="read-link" href="#">Read the full story →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="layout">
+
+        <main>
+            <div class="section-title">Latest Posts</div>
+            <div class="posts">
+
+                <article class="post-card">
+                    <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=500&q=80"
+                        alt="Post thumbnail">
+                    <div class="post-card-body">
+                        <h3>Building your first grid layout without losing your mind</h3>
+                        <p>A beginner-friendly walkthrough of grid-template-areas and why it clicks once you stop
+                            fighting it.</p>
+                        <div class="meta">June 24, 2026 · 4 min read</div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&q=80"
+                        alt="Post thumbnail">
+                    <div class="post-card-body">
+                        <h3>Five CSS tricks that quietly upgrade any project</h3>
+                        <p>Small, low-effort changes — clamp(), box-shadow tuning, and more — that make interfaces feel
+                            intentional.</p>
+                        <div class="meta">June 20, 2026 · 5 min read</div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&q=80"
+                        alt="Post thumbnail">
+                    <div class="post-card-body">
+                        <h3>What I wish I knew before my first internship</h3>
+                        <p>Notes on version control, code review etiquette, and asking better questions early on.</p>
+                        <div class="meta">June 15, 2026 · 7 min read</div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&q=80"
+                        alt="Post thumbnail">
+                    <div class="post-card-body">
+                        <h3>A student's guide to staying consistent</h3>
+                        <p>Practical ways to keep learning momentum going between exams, projects, and everything else.
+                        </p>
+                        <div class="meta">June 10, 2026 · 4 min read</div>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <aside>
+            <div class="sidebar-block">
+                <h3>Categories</h3>
+                <ul class="categories">
+                    <li><a href="#">Web Development <span>12</span></a></li>
+                    <li><a href="#">Productivity <span>8</span></a></li>
+                    <li><a href="#">Student Life <span>6</span></a></li>
+                    <li><a href="#">Design <span>5</span></a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-block newsletter">
+                <h3>Get new posts by email</h3>
+                <p>No spam — just a note when something new goes up.</p>
+                <form onsubmit="return false;">
+                    <input type="email" placeholder="you@example.com" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Ink &amp; Idea. Built by Dishita Singh.
+    </footer>
+
+</body>
+
+</html>
