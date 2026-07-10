@@ -43,7 +43,7 @@
             color: inherit;
         }
 
-        /* ---------- Header ---------- */
+        
         header {
             background: var(--card);
             border-bottom: 1px solid var(--line);
@@ -91,7 +91,7 @@
             color: var(--accent);
         }
 
-        /* ---------- Hero / Featured post ---------- */
+        
         .hero {
             max-width: 1100px;
             margin: 2.5rem auto;
@@ -167,7 +167,7 @@
             transform: translateX(4px);
         }
 
-        /* ---------- Layout: posts grid + sidebar ---------- */
+        
         .layout {
             max-width: 1100px;
             margin: 0 auto 3rem;
@@ -231,7 +231,7 @@
             font-size: 0.78rem;
         }
 
-        /* ---------- Sidebar ---------- */
+        
         .sidebar-block {
             background: var(--card);
             border-radius: 14px;
@@ -316,7 +316,7 @@
             background: #93411f;
         }
 
-        /* ---------- Footer ---------- */
+        
         footer {
             border-top: 1px solid var(--line);
             padding: 2rem 1.5rem;
@@ -325,7 +325,7 @@
             font-size: 0.85rem;
         }
 
-        /* ---------- Responsive ---------- */
+        
         @media (max-width: 850px) {
             .featured {
                 grid-template-columns: 1fr;
@@ -348,10 +348,10 @@
 
 <body>
 
-    <header>
+    <header> <!-- can use div too but beowser understand this better -->
         <div class="header-inner">
-            <div class="logo">Ink<span>&</span>Idea</div>
-            <nav>
+            <div class="logo">Ink<span>&</span>Idea</div><!-- lets us style only& -->
+            <nav><!--can use div too but beowser understand this -->
                 <ul>
                     <li><a href="#">Home</a></li>
                     <li><a href="#">Articles</a></li>
@@ -364,7 +364,7 @@
 
     <div class="hero">
         <div class="featured">
-            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80" alt="Featured post">
+            <img src="image.png" alt="Featured post">
             <div class="featured-text">
                 <span class="tag">Productivity</span>
                 <h1>Why slow mornings make for better work</h1>
@@ -383,8 +383,8 @@
             <div class="posts">
 
                 <article class="post-card">
-                    <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=500&q=80"
-                        alt="Post thumbnail">
+                    <img src="image copy.png">          
+                        
                     <div class="post-card-body">
                         <h3>Building your first grid layout without losing your mind</h3>
                         <p>A beginner-friendly walkthrough of grid-template-areas and why it clicks once you stop
@@ -394,7 +394,7 @@
                 </article>
 
                 <article class="post-card">
-                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&q=80"
+                    <img src="image copy 4.png"
                         alt="Post thumbnail">
                     <div class="post-card-body">
                         <h3>Five CSS tricks that quietly upgrade any project</h3>
@@ -405,8 +405,8 @@
                 </article>
 
                 <article class="post-card">
-                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&q=80"
-                        alt="Post thumbnail">
+                    <img src="image copy 2.png">
+                        
                     <div class="post-card-body">
                         <h3>What I wish I knew before my first internship</h3>
                         <p>Notes on version control, code review etiquette, and asking better questions early on.</p>
@@ -415,7 +415,7 @@
                 </article>
 
                 <article class="post-card">
-                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&q=80"
+                    <img src="image copy 3.png"
                         alt="Post thumbnail">
                     <div class="post-card-body">
                         <h3>A student's guide to staying consistent</h3>
@@ -432,10 +432,10 @@
             <div class="sidebar-block">
                 <h3>Categories</h3>
                 <ul class="categories">
-                    <li><a href="#">Web Development <span>12</span></a></li>
-                    <li><a href="#">Productivity <span>8</span></a></li>
-                    <li><a href="#">Student Life <span>6</span></a></li>
-                    <li><a href="#">Design <span>5</span></a></li>
+                    <li><a href="#">Web Development </a></li>
+                    <li><a href="#">Productivity </a></li>
+                    <li><a href="#">Student Life </a></li>
+                    <li><a href="#">Design </a></li>
                 </ul>
             </div>
 
